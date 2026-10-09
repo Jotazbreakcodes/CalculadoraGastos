@@ -1,93 +1,105 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CalculadoraGastos.Data;
 using CalculadoraGastos.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace CalculadoraGastos.Services
+namespace CalculadoraGastos.Services;
+
+public class Gerenciador
 {
-   
-        public class Gerenciador
-        {
-            private readonly List<Despesa> despesas = new();
+    private readonly AppDbContext _context;
 
-            public void Add(Despesa despesa)
-            {
-                despesas.Add(despesa);
-            }
-
-            public List<Despesa> ObterTodas()
-            {
-                return despesas
-                    .OrderBy(d => d.Id)
-                    .ToList();
-            }
-
-            public bool Remover(int id)
-            {
-                var despesa = despesas.FirstOrDefault(d => d.Id == id);
-
-                if (despesa == null)
-                {
-                    return false;
-                }
-
-                despesas.Remove(despesa);
-                return true;
-            }
-
-            public decimal Entradas()
-            {
-                return despesas
-                    .Where(d => d.Tipo == Tipotrans.Entrou)
-                    .Sum(d => d.Valor);
-            }
-
-            public decimal Saidas()
-            {
-                return despesas
-                    .Where(d => d.Tipo == Tipotrans.Saiu)
-                    .Sum(d => d.Valor);
-            }
-
-            public decimal ObterSaldo()
-            {
-                return Entradas() - Saidas();
-            }
-
-            public Dictionary<string, decimal> GastosPorCategoria()
-            {
-                return despesas
-                    .Where(d => d.Tipo == Tipotrans.Saiu)
-                    .GroupBy(d => d.Categoria)
-                    .ToDictionary(
-                        g => g.Key,
-                        g => g.Sum(d => d.Valor)
-                    );
-            }
-
-            public string Diagnosticar()
-            {
-                var saldo = ObterSaldo();
-
-                if (saldo < 0)
-                {
-                    return "Saldo negativo. Veja esse artigo de como manter sua vida financeira mais organizada";
-                }
-
-                if (saldo == 0)
-                {
-                    return "Saldo zerado. Veja aqui dicas de como economizar um pouco mais no final do mês";
-                }
-
-                return $"Você economizou R${saldo:N2} esse mês. Veja aqui dicas de como investir seu dinheiro";
-            }
-
-            public void Limpar()
-            {
-                despesas.Clear();
-            }
-        }
+    public Gerenciador(AppDbContext context)
+    {
+        _context = context;
     }
 
+    public async Task AddAsync(Despesa despesa)
+    {
+        _context.Despesas.Add(despesa);
+
+        await _context.SaveChangesAsync();
+
+       
+    }
+
+    public async Task<List<Despesa>> ObterTodasAsync()
+    {
+        return await _context.Despesas
+            .OrderBy(d => d.Id)
+            .ToListAsync();
+    }
+
+    public async Task<bool> RemoverAsync(int id)
+    {
+        var despesa = await _context.Despesas
+            .FirstOrDefaultAsync(d => d.Id == id);
+
+        if (despesa == null)
+        {
+            return false;
+        }
+
+        _context.Despesas.Remove(despesa);
+
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<decimal> EntradasAsync()
+    {
+        return await _context.Despesas
+            .Where(d => d.Tipo == Tipotrans.Entrou)
+            .SumAsync(d => d.Valor);
+    }
+
+    public async Task<decimal> SaidasAsync()
+    {
+        return await _context.Despesas
+            .Where(d => d.Tipo == Tipotrans.Saiu)
+            .SumAsync(d => d.Valor);
+    }
+
+    public async Task<decimal> ObterSaldoAsync()
+    {
+        var entradas = await EntradasAsync();
+        var saidas = await SaidasAsync();
+
+        return entradas - saidas;
+    }
+
+    public async Task<Dictionary<string, decimal>> GastosPorCategoriaAsync()
+    {
+        return await _context.Despesas
+            .Where(d => d.Tipo == Tipotrans.Saiu)
+            .GroupBy(d => d.Categoria)
+            .ToDictionaryAsync(
+                g => g.Key,
+                g => g.Sum(d => d.Valor)
+            );
+    }
+
+    public async Task<string> DiagnosticarAsync()
+    {
+        var saldo = await ObterSaldoAsync();
+
+        if (saldo < 0)
+        {
+            return "Saldo negativo. Veja esse artigo de como manter sua vida financeira mais organizada";
+        }
+
+        if (saldo == 0)
+        {
+            return "Saldo zerado. Veja aqui dicas de como economizar um pouco mais no final do mês";
+        }
+
+        return $"Você economizou R${saldo:N2} esse mês. Veja aqui dicas de como investir seu dinheiro";
+    }
+
+    public async Task LimparAsync()
+    {
+        _context.Despesas.RemoveRange(_context.Despesas);
+
+        await _context.SaveChangesAsync();
+    }
+}

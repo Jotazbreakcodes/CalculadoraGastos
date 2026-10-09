@@ -3,22 +3,6 @@
   "WorkspaceRootPath": "E:\\Projetos\\CalculadoraGastos\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\services\\gerenciador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:services\\gerenciador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\models\\despesas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:models\\despesas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\wwwroot\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:wwwroot\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
@@ -27,12 +11,32 @@
       "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:wwwroot\\script.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\controladores\\lancamentoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:controladores\\lancamentoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\calculadoragastos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:calculadoragastos.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\services\\gerenciador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:services\\gerenciador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|e:\\projetos\\calculadoragastos\\models\\despesas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4B72DA1-83BB-4AFC-AFFC-FB8F115880D3}|CalculadoraGastos.csproj|solutionrelative:models\\despesas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|E:\\Projetos\\CalculadoraGastos\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|Solution Items{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,109 +46,123 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "styles.css",
               "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\styles.css",
               "RelativeDocumentMoniker": "wwwroot\\styles.css",
               "ToolTip": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\styles.css",
               "RelativeToolTip": "wwwroot\\styles.css",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAswBsAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-09-14T19:20:44.098Z",
+              "WhenOpened": "2026-10-08T01:40:55.766Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "script.js",
-              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\script.js",
-              "RelativeDocumentMoniker": "wwwroot\\script.js",
-              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\script.js",
-              "RelativeToolTip": "wwwroot\\script.js",
-              "ViewState": "AgIAAK4AAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-09-14T19:20:27.377Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "index.html",
               "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\index.html",
               "RelativeDocumentMoniker": "wwwroot\\index.html",
               "ToolTip": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\index.html",
               "RelativeToolTip": "wwwroot\\index.html",
-              "ViewState": "AgIAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAF8CAAAAAAAAAAAswMkCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-09-14T19:20:25.064Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Gerenciador.cs",
-              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Services\\Gerenciador.cs",
-              "RelativeDocumentMoniker": "Services\\Gerenciador.cs",
-              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Services\\Gerenciador.cs",
-              "RelativeToolTip": "Services\\Gerenciador.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-03T19:35:46.224Z",
+              "WhenOpened": "2026-10-08T01:40:51.875Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Despesas.cs",
-              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Models\\Despesas.cs",
-              "RelativeDocumentMoniker": "Models\\Despesas.cs",
-              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Models\\Despesas.cs",
-              "RelativeToolTip": "Models\\Despesas.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-03T19:35:42.705Z",
+              "Title": "script.js",
+              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\script.js",
+              "RelativeDocumentMoniker": "wwwroot\\script.js",
+              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\wwwroot\\script.js",
+              "RelativeToolTip": "wwwroot\\script.js",
+              "ViewState": "AgIAACYDAAAAAAAAAAAAAFUDAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-10-08T01:16:02.032Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-08T00:59:24.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-08T00:48:43.7Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "LancamentosController.cs",
               "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Controladores\\LancamentosController.cs",
               "RelativeDocumentMoniker": "Controladores\\LancamentosController.cs",
               "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Controladores\\LancamentosController.cs",
               "RelativeToolTip": "Controladores\\LancamentosController.cs",
-              "ViewState": "AgIAAEMAAAAAAAAAAAAcwBUAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAYwHEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-03T19:34:42.559Z",
+              "WhenOpened": "2026-10-08T00:47:17.383Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "CalculadoraGastos.csproj",
-              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\CalculadoraGastos.csproj",
-              "RelativeDocumentMoniker": "CalculadoraGastos.csproj",
-              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\CalculadoraGastos.csproj",
-              "RelativeToolTip": "CalculadoraGastos.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-09-03T19:23:13.09Z"
+              "DocumentIndex": 5,
+              "Title": "Gerenciador.cs",
+              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Services\\Gerenciador.cs",
+              "RelativeDocumentMoniker": "Services\\Gerenciador.cs",
+              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Services\\Gerenciador.cs",
+              "RelativeToolTip": "Services\\Gerenciador.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-08T00:47:15.007Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-14T22:47:25.058Z",
+              "WhenOpened": "2026-10-08T00:46:36.807Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Despesas.cs",
+              "DocumentMoniker": "E:\\Projetos\\CalculadoraGastos\\Models\\Despesas.cs",
+              "RelativeDocumentMoniker": "Models\\Despesas.cs",
+              "ToolTip": "E:\\Projetos\\CalculadoraGastos\\Models\\Despesas.cs",
+              "RelativeToolTip": "Models\\Despesas.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-08T00:47:11.887Z",
               "EditorCaption": ""
             }
           ]

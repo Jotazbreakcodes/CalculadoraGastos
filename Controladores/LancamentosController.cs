@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CalculadoraGastos.Data;
 using CalculadoraGastos.Models;
 using CalculadoraGastos.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CalculadoraGastos.Controllers;
 
@@ -17,14 +18,17 @@ public class LancamentosController : ControllerBase
 
     // GET: /api/lancamentos
     [HttpGet]
-    public ActionResult<List<Despesa>> ObterLancamentos()
+    public async Task<ActionResult<List<Despesa>>> ObterLancamentos()
     {
-        return Ok(_gerenciador.ObterTodas());
+        var lancamentos = await _gerenciador.ObterTodasAsync();
+
+        return Ok(lancamentos);
     }
 
     // POST: /api/lancamentos
     [HttpPost]
-    public ActionResult<Despesa> Adicionar([FromBody] Despesa despesa)
+    public async Task<ActionResult<Despesa>> Adicionar(
+        [FromBody] Despesa despesa)
     {
         if (string.IsNullOrWhiteSpace(despesa.Descricao))
         {
@@ -41,18 +45,17 @@ public class LancamentosController : ControllerBase
             return BadRequest("A categoria é obrigatória.");
         }
 
-        despesa.Id = ProximoId();
-
-        _gerenciador.Add(despesa);
+        // O MySQL gera o ID automaticamente
+        await _gerenciador.AddAsync(despesa);
 
         return Ok(despesa);
     }
 
     // DELETE: /api/lancamentos/1
     [HttpDelete("{id}")]
-    public IActionResult Remover(int id)
+    public async Task<IActionResult> Remover(int id)
     {
-        var removido = _gerenciador.Remover(id);
+        var removido = await _gerenciador.RemoverAsync(id);
 
         if (!removido)
         {
@@ -64,11 +67,12 @@ public class LancamentosController : ControllerBase
 
     // GET: /api/lancamentos/resumo
     [HttpGet("resumo")]
-    public IActionResult Resumo()
+    public async Task<IActionResult> Resumo()
     {
-        var entradas = _gerenciador.Entradas();
-        var saidas = _gerenciador.Saidas();
-        var saldo = _gerenciador.ObterSaldo();
+        var entradas = await _gerenciador.EntradasAsync();
+        var saidas = await _gerenciador.SaidasAsync();
+
+        var saldo = entradas - saidas;
 
         return Ok(new
         {
@@ -80,39 +84,32 @@ public class LancamentosController : ControllerBase
 
     // GET: /api/lancamentos/categorias
     [HttpGet("categorias")]
-    public IActionResult Categorias()
+    public async Task<IActionResult> Categorias()
     {
-        return Ok(_gerenciador.GastosPorCategoria());
+        var categorias = await _gerenciador.GastosPorCategoriaAsync();
+
+        return Ok(categorias);
     }
 
     // GET: /api/lancamentos/diagnostico
     [HttpGet("diagnostico")]
-    public IActionResult Diagnostico()
+    public async Task<IActionResult> Diagnostico()
     {
+        var mensagem = await _gerenciador.DiagnosticarAsync();
+
         return Ok(new
         {
-            message = _gerenciador.Diagnosticar()
+            message = mensagem
         });
     }
 
     // DELETE: /api/lancamentos
     [HttpDelete]
-    public IActionResult Limpar()
+    public async Task<IActionResult> Limpar()
     {
-        _gerenciador.Limpar();
+        await _gerenciador.LimparAsync();
 
         return NoContent();
     }
 
-    private int ProximoId()
-    {
-        var lancamentos = _gerenciador.ObterTodas();
-
-        if (lancamentos.Count == 0)
-        {
-            return 1;
-        }
-
-        return lancamentos.Max(d => d.Id) + 1;
-    }
 }

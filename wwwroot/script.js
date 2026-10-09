@@ -120,7 +120,9 @@ async function adicionarLancamento(lancamento) {
 
       const errorMessage = await response.text();
 
-      throw new Error(errorMessage || 'Erro ao adicionar lançamento.');
+      throw new Error(
+        errorMessage || 'Erro ao adicionar lançamento.'
+      );
 
     }
 
@@ -136,7 +138,9 @@ async function adicionarLancamento(lancamento) {
 
     console.error(error);
 
-    showToast(error.message || 'Erro ao adicionar lançamento.');
+    showToast(
+      error.message || 'Erro ao adicionar lançamento.'
+    );
 
   }
 }
@@ -175,7 +179,9 @@ async function removerLancamento(id) {
 
     console.error(error);
 
-    showToast(error.message || 'Erro ao remover lançamento.');
+    showToast(
+      error.message || 'Erro ao remover lançamento.'
+    );
 
   }
 }
@@ -198,10 +204,11 @@ async function restaurarCenario() {
       );
     }
 
+    // Não colocamos IDs aqui.
+    // O MySQL vai gerar automaticamente.
     const initialEntries = [
 
       {
-        id: 1,
         descricao: 'Salário',
         valor: 3000,
         tipo: 0,
@@ -209,7 +216,6 @@ async function restaurarCenario() {
       },
 
       {
-        id: 2,
         descricao: 'Renda extra',
         valor: 200,
         tipo: 0,
@@ -217,7 +223,6 @@ async function restaurarCenario() {
       },
 
       {
-        id: 3,
         descricao: 'Contas',
         valor: 1000,
         tipo: 1,
@@ -225,7 +230,6 @@ async function restaurarCenario() {
       },
 
       {
-        id: 4,
         descricao: 'Mercado',
         valor: 600,
         tipo: 1,
@@ -233,7 +237,6 @@ async function restaurarCenario() {
       },
 
       {
-        id: 5,
         descricao: 'Lazer',
         valor: 550,
         tipo: 1,
@@ -339,79 +342,149 @@ function renderSummary() {
 
 
 // ======================================================
-// LANÇAMENTOS
+// CRIAR HTML DE UM LANÇAMENTO
+// ======================================================
+
+function criarLancamentoHtml(entry) {
+
+  const isIncome =
+    Number(entry.tipo) === 0;
+
+  return `
+    <article class="transaction">
+
+      <span class="transaction-icon ${isIncome ? 'income' : 'expense'}">
+        ${icons[entry.categoria] || '•'}
+      </span>
+
+      <div>
+
+        <div class="transaction-name">
+          ${escapeHtml(entry.descricao)}
+        </div>
+
+        <div class="transaction-meta">
+          ${escapeHtml(entry.categoria)}
+        </div>
+
+      </div>
+
+      <strong class="transaction-amount ${isIncome ? 'income' : 'expense'}">
+        ${isIncome ? '+' : '-'}
+        ${money.format(entry.valor)}
+      </strong>
+
+      <button
+        class="delete-entry"
+        data-delete="${entry.id}"
+        type="button"
+        aria-label="Excluir ${escapeHtml(entry.descricao)}"
+      >
+        ×
+      </button>
+
+    </article>
+  `;
+}
+
+
+// ======================================================
+// ENTRADAS E GASTOS
 // ======================================================
 
 function renderTransactions() {
 
-  const list =
-    document.querySelector(
-      '#transaction-list'
+  const entryList =
+    document.querySelector('#entry-list');
+
+  const expenseList =
+    document.querySelector('#expense-list');
+
+  const emptyEntryState =
+    document.querySelector('#empty-entry-state');
+
+  const emptyExpenseState =
+    document.querySelector('#empty-expense-state');
+
+  const entriesOnly =
+    entries
+      .filter(entry => Number(entry.tipo) === 0)
+      .slice()
+      .reverse();
+
+  const expensesOnly =
+    entries
+      .filter(entry => Number(entry.tipo) === 1)
+      .slice()
+      .reverse();
+
+
+  // -------------------------
+  // ENTRADAS
+  // -------------------------
+
+  entryList.innerHTML =
+    entriesOnly
+      .map(criarLancamentoHtml)
+      .join('');
+
+
+  entryList.hidden =
+    entriesOnly.length === 0;
+
+
+  emptyEntryState.hidden =
+    entriesOnly.length > 0;
+
+
+  // -------------------------
+  // GASTOS
+  // -------------------------
+
+  expenseList.innerHTML =
+    expensesOnly
+      .map(criarLancamentoHtml)
+      .join('');
+
+
+  expenseList.hidden =
+    expensesOnly.length === 0;
+
+
+  emptyExpenseState.hidden =
+    expensesOnly.length > 0;
+
+
+  // -------------------------
+  // TOTAIS DAS COLUNAS
+  // -------------------------
+
+  const incomeTotal =
+    entriesOnly.reduce(
+      (total, entry) =>
+        total + Number(entry.valor),
+      0
     );
 
-  const emptyState =
-    document.querySelector(
-      '#empty-state'
+
+  const expenseTotal =
+    expensesOnly.reduce(
+      (total, entry) =>
+        total + Number(entry.valor),
+      0
     );
 
 
-  const reversed =
-    entries.slice().reverse();
+  document.querySelector(
+    '#entries-total'
+  ).textContent =
+    money.format(incomeTotal);
 
 
-  list.innerHTML = reversed
-    .map(entry => {
-
-      const isIncome =
-        Number(entry.tipo) === 0;
-
-
-      return `
-                <article class="transaction">
-
-                    <span class="transaction-icon ${isIncome ? 'income' : 'expense'}">
-                        ${icons[entry.categoria] || '•'}
-                    </span>
-
-                    <div>
-
-                        <div class="transaction-name">
-                            ${escapeHtml(entry.descricao)}
-                        </div>
-
-                        <div class="transaction-meta">
-                            ${escapeHtml(entry.categoria)}
-                        </div>
-
-                    </div>
-
-                    <strong class="transaction-amount ${isIncome ? 'income' : 'expense'}">
-                        ${isIncome ? '+' : '-'}
-                        ${money.format(entry.valor)}
-                    </strong>
-
-                    <button
-                        class="delete-entry"
-                        data-delete="${entry.id}"
-                        type="button"
-                        aria-label="Excluir ${escapeHtml(entry.descricao)}"
-                    >
-                        ×
-                    </button>
-
-                </article>
-            `;
-
-    })
-    .join('');
-
-
-  emptyState.hidden =
-    entries.length > 0;
-
-
-  list.hidden =
-    entries.length === 0;
+  document.querySelector(
+    '#expenses-total'
+  ).textContent =
+    money.format(expenseTotal);
 
 }
 
@@ -466,44 +539,44 @@ function renderCategories() {
     '#category-chart'
   ).innerHTML = sorted.length
 
-      ? sorted
-        .slice(0, 4)
-        .map(
-          ([category, value]) => `
+    ? sorted
+      .slice(0, 4)
+      .map(
+        ([category, value]) => `
 
-                    <div class="category-row">
+          <div class="category-row">
 
-                        <span>
-                            ${escapeHtml(category)}
-                        </span>
+            <span>
+              ${escapeHtml(category)}
+            </span>
 
-                        <div class="bar-track">
+            <div class="bar-track">
 
-                            <div
-                                class="bar-fill"
-                                style="width: ${(value / max) * 100}%"
-                            ></div>
+              <div
+                class="bar-fill"
+                style="width: ${(value / max) * 100}%"
+              ></div>
 
-                        </div>
-
-                        <strong>
-                            ${money.format(value)}
-                        </strong>
-
-                    </div>
-
-                `
-        )
-        .join('')
-
-      : `
-            <div class="empty-state">
-                <span>◔</span>
-                <p>
-                    Suas despesas aparecerão aqui.
-                </p>
             </div>
-        `;
+
+            <strong>
+              ${money.format(value)}
+            </strong>
+
+          </div>
+
+        `
+      )
+      .join('')
+
+    : `
+      <div class="empty-state">
+        <span>◔</span>
+        <p>
+          Suas despesas aparecerão aqui.
+        </p>
+      </div>
+    `;
 
 
   document.querySelector(
@@ -571,7 +644,6 @@ function renderDiagnosis() {
     title.textContent =
       'Você está construindo uma boa margem.';
 
-
     copy.textContent =
       `Depois das despesas, ${money.format(balance)} ficaram livres. ` +
       'Este é um bom momento para começar uma reserva ' +
@@ -583,7 +655,6 @@ function renderDiagnosis() {
 
     title.textContent =
       'Vamos entender seu momento.';
-
 
     copy.textContent =
       'Registre seus movimentos para receber ' +
@@ -683,8 +754,10 @@ document
 // EXCLUSÃO
 // ======================================================
 
+// Como agora existem duas listas,
+// usamos o container principal.
 document
-  .querySelector('#transaction-list')
+  .querySelector('#lancamentos')
   .addEventListener(
     'click',
     event => {
